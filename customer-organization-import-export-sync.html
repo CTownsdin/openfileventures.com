@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Documentation | Open File Ventures</title>
+<meta name="description" content="How to use Customer &amp; Organization Import, Export &amp; Sync for JSM.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<a class="brand" href="index.html"><i aria-hidden="true"></i>Open File Ventures</a>
+<nav aria-label="Main"><a href="customer-organization-import-export-sync.html" aria-current="page">Documentation</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+<main>
+
+<section class="band page"><div class="wrap">
+<header><h1>Customer &amp; Organization Import, Export &amp; Sync</h1><p class="lede">How to import, export and sync your help desk's customers and organizations. You'll need to be a Jira admin.</p></header>
+<div class="prose">
+<h2>Open the app</h2>
+<p>In Jira, open <b>Settings</b>, then <b>Apps</b>, then <b>Customer &amp; Organization Import, Export &amp; Sync</b>.</p>
+<h2>Import</h2>
+<ol>
+<li>Pick a service project.</li>
+<li>Paste a CSV with an <code>email</code> column, and optionally <code>name</code> and <code>organization</code> columns. Put several organizations in one cell separated by semicolons. The Export tab's customers file works as it is.</li>
+<li>Press <b>Preview</b>. It shows who will be added, which organizations will be created or linked, and any rows that will be skipped and why. Nothing changes yet.</li>
+<li>Tick the confirmation and press <b>Run import</b>. The results table shows what was done, what failed and what was skipped.</li>
+</ol>
+<p>Running the same file again is safe: the preview shows nothing left to do.</p>
+<h2>Export</h2>
+<ol>
+<li>Pick a service project and press <b>Export</b>.</li>
+<li>The app lists the project's customers and organizations.</li>
+<li>Press <b>Download customers CSV</b> or <b>Download organizations CSV</b>, or copy the CSV from the box below each table.</li>
+</ol>
+<p>Export only reads, so nothing in Jira is changed.</p>
+<h2>Group sync</h2>
+<ol>
+<li>Type part of a Jira group's name, press <b>Find groups</b>, pick the group, then pick an organization.</li>
+<li>Choose a mode. <b>Add only</b> adds group members who are missing from the organization and never removes anyone. <b>Mirror</b> also removes organization members who aren't in the group, but only staff with a full Atlassian account. Help center customers can't be in a Jira group, so Mirror never removes them.</li>
+<li>Press <b>Preview</b> to see who would be added or removed.</li>
+<li>Tick the confirmation. If Mirror will remove anyone, type the organization's name when asked. Then press <b>Sync now</b>.</li>
+</ol>
+<h2>Permissions the app asks for</h2>
+<div class="scroll"><table>
+<thead><tr><th>Permission</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Read service project requests</td><td>List your service projects.</td></tr>
+<tr><td>Manage service desk customers</td><td>Read and add customers, organizations and memberships.</td></tr>
+<tr><td>Read Jira users</td><td>Find an existing account by email during import.</td></tr>
+<tr><td>Read groups, users and avatars</td><td>Read a group's members for Group sync.</td></tr>
+</tbody></table></div>
+<h2>Help</h2>
+<p>Email <a href="mailto:support@openfileventures.com">support@openfileventures.com</a>, or see the <a href="support.html">Support</a> page.</p>
+</div>
+</div></section>
+</main>
+<footer class="band foot"><div class="wrap">
+<p>Open File Ventures, Washington, USA. <a href="mailto:support@openfileventures.com">support@openfileventures.com</a></p>
+<nav aria-label="Footer"><a href="customer-organization-import-export-sync.html">Documentation</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+</div></footer>
+</body>
+</html>

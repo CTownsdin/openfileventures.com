@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Open File Ventures</title>
+<meta name="description" content="Open File Ventures makes Customer &amp; Organization Import, Export &amp; Sync for JSM.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<a class="brand" href="index.html"><i aria-hidden="true"></i>Open File Ventures</a>
+<nav aria-label="Main"><a href="customer-organization-import-export-sync.html">Documentation</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+<main>
+
+<section class="band hero"><div class="wrap">
+<div class="hero-text">
+<h1>Import customers and organizations into Jira Service Management from a spreadsheet</h1>
+<p class="lede">Bulk import, export and group sync for help desk admins. See every change before it's made.</p>
+<div class="cta">
+<a class="btn" href="customer-organization-import-export-sync.html">Read the docs</a>
+<a class="btn ghost" href="support.html">Get support</a>
+</div>
+</div>
+<div>
+<div class="app">
+<div class="win">
+<div class="win-bar"><b>Customer &amp; Organization Import, Export &amp; Sync</b><span>Jira settings</span></div>
+<div class="tabs" role="tablist" aria-label="App tabs">
+<button type="button" role="tab" id="tab-import" aria-controls="panel-import" aria-selected="true">Import</button>
+<button type="button" role="tab" id="tab-export" aria-controls="panel-export" aria-selected="false" tabindex="-1">Export</button>
+<button type="button" role="tab" id="tab-sync" aria-controls="panel-sync" aria-selected="false" tabindex="-1">Group sync</button>
+</div>
+<div class="panels">
+<div class="win-body" role="tabpanel" id="panel-import" aria-labelledby="tab-import">
+<div class="field"><span>Service project</span><div>Client Help Desk</div></div>
+<div class="field"><span>CSV</span><div>email,name,organization<br>alice@acme.example,Alice Ng,Acme Test Co<br>bo@beta.example,Bo Diaz,Beta Test Ltd;Acme Test Co<br>…</div></div>
+<div class="sum">
+<div class="key"><b>3</b><small>customers to add</small></div>
+<div><b>2</b><small>organizations to create</small></div>
+<div><b>4</b><small>memberships to add</small></div>
+<div><b>1</b><small>row skipped</small></div>
+</div>
+<p class="skip">Row 6 skipped: no email address.</p>
+<div class="confirm"><span>Nothing has changed yet.</span><span class="fake">Run import</span></div>
+</div>
+<div class="win-body" role="tabpanel" id="panel-export" aria-labelledby="tab-export" aria-hidden="true">
+<div class="field"><span>Service project</span><div>Client Help Desk</div></div>
+<div class="sum">
+<div class="key"><b>48</b><small>customers</small></div>
+<div><b>6</b><small>organizations</small></div>
+</div>
+<div class="confirm"><span>Export only reads, so nothing in Jira is changed.</span><span class="acts"><span class="fake ghost">Download customers CSV</span><span class="fake ghost">Download organizations CSV</span></span></div>
+</div>
+<div class="win-body" role="tabpanel" id="panel-sync" aria-labelledby="tab-sync" aria-hidden="true">
+<div class="field"><span>Group</span><div>acme-staff</div></div>
+<div class="field"><span>Organization</span><div>Acme Test Co</div></div>
+<div class="field"><span>Mode</span><div>Add only: add group members, never remove anyone</div></div>
+<div class="sum">
+<div class="key"><b>5</b><small>people to add</small></div>
+<div><b>0</b><small>people to remove</small></div>
+</div>
+<div class="confirm"><span>Nothing has changed yet.</span><span class="fake">Sync now</span></div>
+</div>
+</div>
+</div>
+</div>
+<p class="note">Sample data. It moves to the next tab every few seconds, or click a tab.</p>
+<script>
+{
+const app=document.querySelector('.app');
+const tabs=[...app.querySelectorAll('[role=tab]')];
+const show=(tab)=>{for(const t of tabs){const on=t===tab;const panel=document.getElementById(t.getAttribute('aria-controls'));t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;panel.setAttribute('aria-hidden',!on);panel.inert=!on}};
+let current=tabs.findIndex((t)=>t.getAttribute('aria-selected')==='true');
+let userPicked=false;
+let paused=false;
+const pick=(i)=>{current=(i+tabs.length)%tabs.length;show(tabs[current])};
+for(const t of tabs){
+t.addEventListener('click',()=>{userPicked=true;pick(tabs.indexOf(t))});
+t.addEventListener('keydown',(e)=>{const step=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!step)return;e.preventDefault();userPicked=true;pick(current+step);tabs[current].focus()});
+}
+app.addEventListener('mouseenter',()=>{paused=true});
+app.addEventListener('mouseleave',()=>{paused=false});
+app.addEventListener('focusin',()=>{paused=true});
+app.addEventListener('focusout',()=>{paused=false});
+const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rotateEveryMs=6000;
+show(tabs[current]);
+if(!reduceMotion){setInterval(()=>{if(!userPicked&&!paused&&!document.hidden)pick(current+1)},rotateEveryMs)}
+}
+</script>
+</div>
+</div></section>
+
+<section class="band jobs"><div class="wrap">
+<h2>The busywork, handled</h2>
+<div class="cols">
+<article><h3>Import</h3><p>Got a spreadsheet of customers? Paste it in. Before anything changes, you see who gets added, which organizations get created and which rows have problems. Run it twice and nothing doubles up.</p></article>
+<article><h3>Export</h3><p>Need your customer list for an audit, a migration or another tool? Download customers and organizations as CSV files. Import can read the customers file back. Export only reads, so nothing in Jira is changed.</p></article>
+<article><h3>Group sync</h3><p>Already keep people in Jira groups? Point an organization at a group and keep the two matched. Add only never removes anyone. Mirror also removes staff who left the group, after showing you who. Help center customers always stay.</p></article>
+</div>
+</div></section>
+
+<section class="band plane split"><div class="wrap">
+<h2>Your data never leaves Atlassian</h2>
+<ul class="facts">
+<li><b>Where it runs</b><span>On Atlassian's Forge platform, inside Atlassian's infrastructure.</span></li>
+<li><b>What it keeps</b><span>Nothing. Files, previews and results are used once and discarded.</span></li>
+<li><b>Who it acts as</b><span>The admin using it, so it sees only what that admin can see.</span></li>
+</ul>
+</div></section>
+
+</main>
+<footer class="band foot"><div class="wrap">
+<p>Open File Ventures, Washington, USA. <a href="mailto:support@openfileventures.com">support@openfileventures.com</a></p>
+<nav aria-label="Footer"><a href="customer-organization-import-export-sync.html">Documentation</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+</div></footer>
+</body>
+</html>
